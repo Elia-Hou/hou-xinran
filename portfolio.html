@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="侯欣然视觉叙事作品集：让每一件作品，先成为一句诗。收录装置、视觉设计、水墨、非遗文创与动画影像作品。"
+    />
+    <meta name="theme-color" content="#f1ede4" />
+    <title>侯欣然｜视觉叙事作品集</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .muse-section { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader-mark">
+        <span>侯</span>
+        <i></i>
+      </div>
+      <p>让诗先行，让作品紧随其后</p>
+    </div>
+
+    <div class="paper-texture" aria-hidden="true"></div>
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+      <span>进入</span>
+    </div>
+
+    <header class="site-header" id="siteHeader">
+      <button class="brand" type="button" data-scroll="experience" aria-label="回到诗行入口">
+        <span class="brand-name">侯欣然</span>
+        <span class="brand-sub">视觉叙事作品集</span>
+      </button>
+
+      <nav class="desktop-nav" aria-label="主导航">
+        <button type="button" data-scroll="experience" class="nav-link is-active">诗行</button>
+        <button type="button" data-scroll="works" class="nav-link">作品</button>
+        <button type="button" data-scroll="honors" class="nav-link">荣誉</button>
+        <button type="button" data-scroll="about" class="nav-link">关于</button>
+      </nav>
+
+      <div class="header-aside" aria-hidden="true">
+        <span>二〇二五</span>
+        <i></i>
+        <span>二〇二六</span>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu">
+        <span>目录</span>
+        <i></i>
+        <i></i>
+      </button>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <div class="mobile-menu-inner">
+        <p class="eyebrow">展览目录</p>
+        <button type="button" data-scroll="experience"><span>壹</span>诗行入口</button>
+        <button type="button" data-scroll="works"><span>贰</span>全部作品</button>
+        <button type="button" data-scroll="honors"><span>叁</span>所获荣誉</button>
+        <button type="button" data-scroll="about"><span>肆</span>关于作者</button>
+        <p class="mobile-menu-note">十件作品，十种回声。<br />先读一句诗，再走进作品。</p>
+      </div>
+    </div>
+
+    <main id="pageContent">
+      <section class="experience" id="experience" aria-labelledby="experienceTitle">
+        <h1 class="sr-only" id="experienceTitle">侯欣然视觉叙事作品集</h1>
+
+        <div class="experience-wash wash-one" aria-hidden="true"></div>
+        <div class="experience-wash wash-two" aria-hidden="true"></div>
+        <div class="experience-rings" aria-hidden="true">
+          <i></i>
+          <i></i>
+          <i></i>
+        </div>
+
+        <div class="experience-rail" aria-hidden="true">
+          <span>传统</span>
+          <i></i>
+          <span>当代</span>
+          <i></i>
+          <span>新生</span>
+        </div>
+
+        <div class="experience-stage">
+          <div class="experience-copy">
+            <p class="eyebrow experience-kicker">
+              <span>诗行入口</span>
+              <i></i>
+              <span>点击诗句，进入作品</span>
+            </p>
+
+            <div class="poem-stage" id="poemStage">
+              <span class="poem-quote" aria-hidden="true">“</span>
+              <button class="poem-trigger" id="poemTrigger" type="button" aria-describedby="poemHint">
+                <span id="currentPoem"></span>
+                <i class="poem-line" aria-hidden="true"></i>
+              </button>
+              <span class="poem-quote poem-quote-end" aria-hidden="true">”</span>
+            </div>
+
+            <div class="experience-meta" id="poemMeta">
+              <span class="experience-index" id="currentIndex">01</span>
+              <div>
+                <p class="experience-title" id="currentTitle"></p>
+                <p class="experience-category" id="currentCategory"></p>
+              </div>
+            </div>
+
+            <p class="poem-hint" id="poemHint">
+              <span class="hint-mark">↗</span>
+              这句诗通向《<span id="currentTitleInline"></span>》
+            </p>
+          </div>
+
+          <div class="experience-visual" aria-hidden="true">
+            <span class="visual-number" id="visualNumber">01</span>
+            <div class="visual-frame" id="visualFrame">
+              <img class="visual-image is-current" id="visualImageA" alt="" />
+              <img class="visual-image" id="visualImageB" alt="" />
+              <span class="visual-seal">欣然<br />作品</span>
+            </div>
+            <div class="visual-caption">
+              <span id="visualCategory">生态装置</span>
+              <i></i>
+              <span id="visualYear">2025</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="experience-footer">
+          <div class="xp-controls">
+            <button type="button" class="xp-arrow xp-prev" id="prevWork" aria-label="上一行诗">
+              <span>←</span>
+              <span class="xp-arrow-label">上一行</span>
+            </button>
+            <div class="xp-dots" id="xpDots" aria-label="选择作品"></div>
+            <button type="button" class="xp-arrow xp-next" id="nextWork" aria-label="下一行诗">
+              <span class="xp-arrow-label">下一行</span>
+              <span>→</span>
+            </button>
+          </div>
+
+          <div class="xp-counter" aria-live="polite">
+            <span id="counterCurrent">01</span>
+            <i></i>
+            <span>10</span>
+          </div>
+
+          <button class="scroll-cue" type="button" data-scroll="works">
+            <span>向下，展开全部诗行</span>
+            <i></i>
+          </button>
+        </div>
+      </section>
+
+      <section class="works-section" id="works" aria-labelledby="worksTitle">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">全部作品 · 十种回声</p>
+            <h2 id="worksTitle">诗是一扇门，<br /><em>作品在门后。</em></h2>
+          </div>
+          <div class="section-intro">
+            <p>
+              从生态警示、节气文化到非遗新生，作品穿行于平面、装置、水墨与影像之间。
+              每一行诗都保留着作品最初的那一下心跳。
+            </p>
+            <div class="heading-rule" aria-hidden="true"></div>
+            <p class="small-note">点击任意诗行或画面，展开完整作品</p>
+          </div>
+        </div>
+
+        <div class="works-grid" id="worksGrid"></div>
+      </section>
+
+      <section class="honors-section" id="honors" aria-labelledby="honorsTitle">
+        <div class="honors-heading reveal">
+          <p class="eyebrow">荣誉记录 · 被看见的回声</p>
+          <h2 id="honorsTitle">让传统，<em>抵达更远的地方。</em></h2>
+          <p>
+            从国家级非遗赛场，到省级创新与青年影像舞台，每一份荣誉都记录着一次认真抵达。
+          </p>
+        </div>
+
+        <div class="honors-layout">
+          <button
+            class="honor-card reveal"
+            type="button"
+            data-honor="0"
+            aria-label="查看国赛三等奖荣誉证书"
+          >
+            <span class="honor-number">01</span>
+            <figure>
+              <img src="assets/images/honor-third.webp" alt="传统非遗设计挑战赛国赛三等奖荣誉证书" />
+            </figure>
+            <div class="honor-meta">
+              <div>
+                <span>国赛 · 三等奖</span>
+                <h3>传统非遗设计挑战赛</h3>
+              </div>
+              <span class="round-arrow">↗</span>
+            </div>
+          </button>
+
+          <button
+            class="honor-card honor-card-offset reveal"
+            type="button"
+            data-honor="1"
+            aria-label="查看国赛优秀奖荣誉证书"
+          >
+            <span class="honor-number">02</span>
+            <figure>
+              <img src="assets/images/honor-excellent.webp" alt="传统非遗设计挑战赛国赛优秀奖荣誉证书" />
+            </figure>
+            <div class="honor-meta">
+              <div>
+                <span>国赛 · 优秀奖</span>
+                <h3>云鹤织梦队 · 团队荣誉</h3>
+              </div>
+              <span class="round-arrow">↗</span>
+            </div>
+          </button>
+
+          <button
+            class="honor-card honor-card-portrait reveal"
+            type="button"
+            data-honor="2"
+            aria-label="查看全国大学生创新体验竞赛江苏赛区三等奖荣誉证书"
+          >
+            <span class="honor-number">03</span>
+            <figure>
+              <img src="assets/images/honor-innovation.webp" alt="全国大学生创新体验竞赛江苏赛区创新制作三等奖荣誉证书" loading="lazy" />
+            </figure>
+            <div class="honor-meta">
+              <div>
+                <span>江苏赛区 · 三等奖</span>
+                <h3>全国大学生创新体验竞赛</h3>
+              </div>
+              <span class="round-arrow">↗</span>
+            </div>
+          </button>
+
+          <button
+            class="honor-card honor-card-wide reveal"
+            type="button"
+            data-honor="3"
+            aria-label="查看青春筑国安青年创意短视频大赛二等奖荣誉证书"
+          >
+            <span class="honor-number">04</span>
+            <figure>
+              <img src="assets/images/honor-youth.webp" alt="青春筑国安青年创意短视频大赛混剪类二等奖荣誉证书" loading="lazy" />
+            </figure>
+            <div class="honor-meta">
+              <div>
+                <span>省级 · 混剪类二等奖</span>
+                <h3>《青春筑国安》青年创意短视频</h3>
+              </div>
+              <span class="round-arrow">↗</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <section class="muse-section" id="muse" aria-labelledby="museTitle">
+        <div class="muse-wash muse-wash-one" aria-hidden="true"></div>
+        <div class="muse-wash muse-wash-two" aria-hidden="true"></div>
+
+        <div class="muse-copy reveal">
+          <p class="eyebrow">互动彩蛋 · 今日小人物</p>
+          <h2 id="museTitle">把二十岁的<br /><em>明朗，画成一个小人。</em></h2>
+          <p class="muse-lead">
+            她二十岁，留着中长发，笑起来眼睛弯弯的，喜欢把新鲜事讲给身边的人听。
+            给她换一个发型、一套衣服和随身小物，生成今天的她。
+          </p>
+
+          <div class="muse-controls" aria-label="小人物造型选项">
+            <div class="muse-control-row">
+              <span class="muse-control-label">发型</span>
+              <div class="muse-options" data-option-group="hair">
+                <button type="button" class="is-selected" data-hair="loose" aria-pressed="true">松散中长发</button>
+                <button type="button" data-hair="halfup" aria-pressed="false">半扎中长发</button>
+                <button type="button" data-hair="waves" aria-pressed="false">微卷中长发</button>
+              </div>
+            </div>
+            <div class="muse-control-row">
+              <span class="muse-control-label">穿搭</span>
+              <div class="muse-options" data-option-group="outfit">
+                <button type="button" class="is-selected" data-outfit="cardigan" aria-pressed="true">朱砂开衫</button>
+                <button type="button" data-outfit="hoodie" aria-pressed="false">松石卫衣</button>
+                <button type="button" data-outfit="shirt" aria-pressed="false">晴空衬衫</button>
+              </div>
+            </div>
+            <div class="muse-control-row">
+              <span class="muse-control-label">随身物</span>
+              <div class="muse-options" data-option-group="accessory">
+                <button type="button" class="is-selected" data-accessory="camera" aria-pressed="true">拍立得</button>
+                <button type="button" data-accessory="headphones" aria-pressed="false">耳机</button>
+                <button type="button" data-accessory="journal" aria-pressed="false">手账本</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="muse-actions">
+            <button type="button" class="muse-random" id="museRandom">
+              <span>随机生成今天的她</span>
+              <i aria-hidden="true">✦</i>
+            </button>
+            <p class="muse-message" id="museMessage" aria-live="polite">
+              今天的她：松散中长发、朱砂开衫，带着一台拍立得。
+            </p>
+          </div>
+        </div>
+
+        <div class="muse-stage reveal">
+          <div class="muse-card">
+            <div class="muse-card-head">
+              <span>人物档案 · 01</span>
+              <span>二十岁 · 开朗外向</span>
+            </div>
+
+            <button class="muse-avatar-button" id="museAvatarButton" type="button" aria-label="点击小人物，她会向你挥手">
+              <svg
+                class="muse-avatar"
+                id="museAvatar"
+                data-hair="loose"
+                data-outfit="cardigan"
+                data-accessory="camera"
+                viewBox="0 0 420 520"
+                role="img"
+                aria-label="一位二十岁、中长发、开朗外向的女孩"
+              >
+                <defs>
+                  <linearGradient id="museSkin" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#f7d1b3" />
+                    <stop offset="1" stop-color="#eeb190" />
+                  </linearGradient>
+                  <linearGradient id="museHair" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#49342e" />
+                    <stop offset="1" stop-color="#2f2422" />
+                  </linearGradient>
+                  <filter id="museSoftShadow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#4b3b2f" flood-opacity=".13" />
+                  </filter>
+                </defs>
+
+                <g class="muse-backdrop" aria-hidden="true">
+                  <rect x="18" y="16" width="384" height="488" rx="190" fill="#f7f3eb" />
+                  <path d="M47 358 C73 257 130 203 210 196 C296 188 355 250 370 355 C337 451 272 495 207 492 C135 489 77 449 47 358Z" fill="#dce5d8" />
+                  <circle cx="321" cy="109" r="37" fill="#e9bd6e" opacity=".75" />
+                  <path d="M76 131 C102 113 125 113 145 125" fill="none" stroke="#879984" stroke-width="4" stroke-linecap="round" opacity=".65" />
+                  <path d="M88 147 C108 134 126 135 138 143" fill="none" stroke="#879984" stroke-width="3" stroke-linecap="round" opacity=".45" />
+                  <path d="M320 386 C335 372 354 371 367 379" fill="none" stroke="#738976" stroke-width="4" stroke-linecap="round" opacity=".6" />
+                  <path d="M326 399 C339 390 351 390 360 395" fill="none" stroke="#738976" stroke-width="3" stroke-linecap="round" opacity=".45" />
+                </g>
+
+                <g class="muse-sparkles" aria-hidden="true">
+                  <path class="muse-spark muse-spark-one" d="M77 82 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5Z" fill="#b5684d" />
+                  <path class="muse-spark muse-spark-two" d="M336 233 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4Z" fill="#bb8c45" />
+                  <circle class="muse-dot-one" cx="104" cy="233" r="5" fill="#9e4a41" />
+                  <circle class="muse-dot-two" cx="310" cy="57" r="4" fill="#6e806f" />
+                </g>
+
+                <ellipse cx="210" cy="475" rx="108" ry="17" fill="#4c3f36" opacity=".14" />
+
+                <g class="hair-shape is-active" data-layer="hair" data-value="loose">
+                  <path d="M143 130 C140 78 170 52 212 52 C254 52 285 86 279 137 C283 185 300 231 292 294 C282 329 246 333 231 303 L190 303 C173 333 139 327 128 291 C122 234 137 183 143 130Z" fill="url(#museHair)" />
+                </g>
+                <g class="hair-shape" data-layer="hair" data-value="halfup">
+                  <circle cx="210" cy="55" r="31" fill="url(#museHair)" />
+                  <path d="M142 135 C141 87 169 64 211 63 C254 63 282 92 279 140 C285 190 294 232 289 298 C278 329 246 331 232 302 L189 302 C172 330 139 326 130 293 C122 237 137 187 142 135Z" fill="url(#museHair)" />
+                  <path d="M180 49 Q210 27 240 49" fill="none" stroke="#d9a05b" stroke-width="7" stroke-linecap="round" />
+                  <path d="M183 53 l-17 -14 4 21Z M237 53 l17 -14 -4 21Z" fill="#a94a42" />
+                </g>
+                <g class="hair-shape" data-layer="hair" data-value="waves">
+                  <path d="M143 131 C136 80 170 51 211 52 C255 51 288 84 279 136 C292 166 291 195 281 222 C307 247 301 292 279 307 C273 332 241 333 225 304 L196 304 C176 334 142 328 129 304 C106 280 113 245 137 222 C124 188 134 154 143 131Z" fill="url(#museHair)" />
+                  <path d="M128 246 C111 268 120 299 141 303 M291 246 C308 270 297 302 277 307" fill="none" stroke="#4d3831" stroke-width="8" stroke-linecap="round" />
+                </g>
+
+                <g class="muse-body-base">
+                  <path d="M188 382 L185 455 Q186 467 198 467 L210 467 L211 390Z" fill="url(#museSkin)" />
+                  <path d="M232 390 L232 455 Q232 467 245 467 L258 466 Q268 464 264 451 L258 382Z" fill="url(#museSkin)" />
+                  <path d="M184 438 Q197 432 211 439 L211 461 L184 461Z" fill="#f8f2e8" />
+                  <path d="M232 439 Q246 432 260 438 L264 461 L232 461Z" fill="#f8f2e8" />
+                  <path d="M174 457 Q195 448 215 458 L216 474 Q195 482 172 474Z" fill="#4f423b" />
+                  <path d="M228 458 Q248 448 269 457 L271 473 Q249 482 228 474Z" fill="#4f423b" />
+                </g>
+
+                <g class="outfit-shape is-active" data-layer="outfit" data-value="cardigan">
+                  <path d="M149 344 Q210 365 271 344 L292 409 Q210 440 129 409Z" fill="#4d413a" />
+                  <g class="wave-arm">
+                    <path d="M260 252 C291 239 319 210 336 180 L358 191 C339 230 309 265 274 288Z" fill="#9f493f" />
+                    <path d="M337 179 C331 161 337 151 348 149 C361 148 370 158 370 171 C370 184 360 192 349 191Z" fill="url(#museSkin)" />
+                    <path d="M348 151 l14 4 M352 162 l15 2 M350 173 l14 -1" fill="none" stroke="#d99477" stroke-width="2" stroke-linecap="round" />
+                  </g>
+                  <path d="M156 252 C133 280 116 319 108 350 L130 359 C139 326 155 297 175 274Z" fill="#9f493f" />
+                  <circle cx="116" cy="358" r="15" fill="url(#museSkin)" />
+                  <path d="M153 243 Q210 219 267 243 L273 353 Q210 380 147 353Z" fill="#a64e44" />
+                  <path d="M187 233 L210 284 L234 233 Q222 244 210 246 Q198 244 187 233Z" fill="#f3e4c9" />
+                  <path d="M210 283 L210 361" stroke="#8e3d35" stroke-width="3" opacity=".55" />
+                  <circle cx="215" cy="295" r="3" fill="#e8bd6b" />
+                  <circle cx="216" cy="318" r="3" fill="#e8bd6b" />
+                  <circle cx="217" cy="341" r="3" fill="#e8bd6b" />
+                </g>
+
+                <g class="outfit-shape" data-layer="outfit" data-value="hoodie">
+                  <path d="M147 344 Q210 363 273 344 L269 456 Q244 463 224 455 L211 383 L197 455 Q173 463 148 455Z" fill="#d9cdbb" />
+                  <g class="wave-arm">
+                    <path d="M259 248 C292 236 322 207 338 178 L362 193 C342 232 310 267 274 291Z" fill="#668679" />
+                    <path d="M338 177 C333 159 339 149 350 148 C362 148 371 157 371 170 C371 183 361 191 350 190Z" fill="url(#museSkin)" />
+                    <path d="M350 151 l14 4 M354 162 l14 2 M352 173 l13 -1" fill="none" stroke="#d99477" stroke-width="2" stroke-linecap="round" />
+                  </g>
+                  <path d="M154 251 C131 282 114 320 108 349 L131 359 C140 325 156 297 176 273Z" fill="#668679" />
+                  <circle cx="116" cy="358" r="15" fill="url(#museSkin)" />
+                  <path d="M150 242 Q210 216 270 242 L278 353 Q210 383 142 353Z" fill="#6f9082" />
+                  <path d="M169 246 Q210 274 251 246 Q244 286 210 290 Q176 286 169 246Z" fill="#58796c" />
+                  <path d="M190 273 L188 318 M230 273 L233 318" stroke="#f4eee3" stroke-width="3" stroke-linecap="round" />
+                  <path d="M167 330 Q210 348 253 330 L251 351 Q210 366 169 351Z" fill="#557468" opacity=".72" />
+                </g>
+
+                <g class="outfit-shape" data-layer="outfit" data-value="shirt">
+                  <path d="M151 344 Q210 365 269 344 L281 401 Q210 431 139 401Z" fill="#354d5b" />
+                  <g class="wave-arm">
+                    <path d="M260 250 C292 237 322 207 338 178 L358 192 C339 231 307 268 274 289Z" fill="#82a5b5" />
+                    <path d="M338 177 C333 159 339 149 350 148 C362 148 371 157 371 170 C371 183 361 191 350 190Z" fill="url(#museSkin)" />
+                    <path d="M350 151 l14 4 M354 162 l14 2 M352 173 l13 -1" fill="none" stroke="#d99477" stroke-width="2" stroke-linecap="round" />
+                  </g>
+                  <path d="M155 252 C132 281 115 319 108 350 L130 359 C139 326 156 296 176 274Z" fill="#82a5b5" />
+                  <circle cx="116" cy="358" r="15" fill="url(#museSkin)" />
+                  <path d="M153 243 Q210 220 267 243 L273 353 Q210 378 147 353Z" fill="#8eb0be" />
+                  <path d="M186 233 L210 281 L234 233 L221 244 L210 247 L199 244Z" fill="#f4eee2" />
+                  <path d="M210 281 L210 354" stroke="#6e91a1" stroke-width="3" />
+                  <path d="M220 299 h17 v17 h-17Z M220 334 h17 v17 h-17Z" fill="#edf3f3" opacity=".55" />
+                </g>
+
+                <path d="M196 219 L195 247 Q210 258 225 247 L224 219Z" fill="url(#museSkin)" />
+                <ellipse cx="152" cy="172" rx="11" ry="16" fill="url(#museSkin)" />
+                <ellipse cx="268" cy="172" rx="11" ry="16" fill="url(#museSkin)" />
+                <path d="M155 137 C159 105 181 88 211 88 C243 88 265 107 267 142 L263 178 C257 212 234 232 210 233 C187 232 164 212 157 178Z" fill="url(#museSkin)" />
+
+                <g class="hair-front is-active" data-layer="hair" data-value="loose">
+                  <path d="M143 139 C145 84 176 57 213 57 C249 58 276 88 278 139 C255 121 238 110 219 107 C197 125 173 135 143 139Z" fill="url(#museHair)" />
+                  <path d="M147 132 C133 169 138 217 150 251 C155 215 159 177 167 141Z" fill="url(#museHair)" />
+                  <path d="M274 132 C288 169 284 219 270 252 C264 214 259 177 252 141Z" fill="url(#museHair)" />
+                  <path d="M177 108 C166 133 162 161 162 188" fill="none" stroke="#63483e" stroke-width="3" stroke-linecap="round" opacity=".65" />
+                </g>
+                <g class="hair-front" data-layer="hair" data-value="halfup">
+                  <path d="M145 140 C147 89 176 65 213 66 C248 67 273 94 276 140 C254 122 237 112 218 108 C197 124 171 135 145 140Z" fill="url(#museHair)" />
+                  <path d="M145 136 C132 173 139 213 150 244 C155 210 158 177 166 143Z" fill="url(#museHair)" />
+                  <path d="M275 136 C289 171 282 211 270 244 C265 210 261 177 254 143Z" fill="url(#museHair)" />
+                  <path d="M181 97 C172 119 169 141 169 160" fill="none" stroke="#6a4d42" stroke-width="3" stroke-linecap="round" opacity=".55" />
+                </g>
+                <g class="hair-front" data-layer="hair" data-value="waves">
+                  <path d="M142 142 C146 87 178 57 213 58 C248 58 277 88 278 142 C253 119 232 111 213 105 C191 129 168 137 142 142Z" fill="url(#museHair)" />
+                  <path d="M146 133 C128 162 132 196 147 218 C134 234 139 250 151 255 C160 217 162 177 168 143Z" fill="url(#museHair)" />
+                  <path d="M275 133 C293 163 289 197 273 218 C286 235 281 250 268 255 C260 216 258 177 252 143Z" fill="url(#museHair)" />
+                  <path d="M180 104 C166 126 158 150 158 177" fill="none" stroke="#6d5045" stroke-width="3" stroke-linecap="round" opacity=".6" />
+                </g>
+
+                <g class="muse-face" aria-hidden="true">
+                  <path d="M176 157 Q187 149 198 157" fill="none" stroke="#40302a" stroke-width="4" stroke-linecap="round" />
+                  <path d="M223 157 Q234 149 245 157" fill="none" stroke="#40302a" stroke-width="4" stroke-linecap="round" />
+                  <path d="M175 143 Q186 137 197 143 M224 143 Q235 137 246 143" fill="none" stroke="#503c34" stroke-width="2.5" stroke-linecap="round" opacity=".8" />
+                  <ellipse cx="176" cy="186" rx="17" ry="10" fill="#e68275" opacity=".3" />
+                  <ellipse cx="245" cy="186" rx="17" ry="10" fill="#e68275" opacity=".3" />
+                  <path d="M195 194 Q210 207 226 193 Q216 222 199 217 Q192 209 195 194Z" fill="#a74745" />
+                  <path d="M199 197 Q211 203 222 196 L218 204 Q208 207 201 202Z" fill="#fff8ee" />
+                  <path d="M208 174 Q211 180 216 175" fill="none" stroke="#d58f73" stroke-width="2.2" stroke-linecap="round" />
+                  <circle cx="146" cy="190" r="3.2" fill="#d8a04c" />
+                  <circle cx="274" cy="190" r="3.2" fill="#d8a04c" />
+                </g>
+
+                <g class="muse-hair-clip" aria-hidden="true">
+                  <circle cx="155" cy="127" r="11" fill="#d6a14d" />
+                  <circle cx="146" cy="121" r="8" fill="#e3b45e" />
+                  <circle cx="164" cy="120" r="8" fill="#e3b45e" />
+                  <circle cx="154" cy="112" r="8" fill="#e3b45e" />
+                  <circle cx="155" cy="127" r="4.5" fill="#a84b42" />
+                </g>
+
+                <g class="accessory-shape is-active" data-layer="accessory" data-value="camera">
+                  <path d="M273 251 C247 287 206 330 163 376" fill="none" stroke="#5d473b" stroke-width="8" stroke-linecap="round" opacity=".9" />
+                  <rect x="129" y="354" width="78" height="54" rx="9" fill="#f3eee5" stroke="#4d413a" stroke-width="4" />
+                  <path d="M145 354 l8 -11 h24 l9 11" fill="#edf0e8" stroke="#4d413a" stroke-width="4" stroke-linejoin="round" />
+                  <circle cx="168" cy="381" r="18" fill="#5e6c68" stroke="#403a35" stroke-width="5" />
+                  <circle cx="168" cy="381" r="9" fill="#b9c9c2" />
+                  <circle cx="195" cy="366" r="4" fill="#b65b4e" />
+                </g>
+
+                <g class="accessory-shape" data-layer="accessory" data-value="headphones">
+                  <path d="M143 164 C143 81 177 42 210 42 C245 42 278 81 279 164" fill="none" stroke="#5f8078" stroke-width="11" stroke-linecap="round" />
+                  <rect x="128" y="151" width="26" height="45" rx="12" fill="#6f9389" stroke="#496962" stroke-width="3" />
+                  <rect x="267" y="151" width="26" height="45" rx="12" fill="#6f9389" stroke="#496962" stroke-width="3" />
+                  <path d="M141 196 C150 228 174 241 188 238" fill="none" stroke="#5f8078" stroke-width="4" stroke-linecap="round" />
+                  <circle cx="190" cy="238" r="5" fill="#e8b65e" />
+                </g>
+
+                <g class="accessory-shape" data-layer="accessory" data-value="journal">
+                  <g transform="rotate(-9 109 349)">
+                    <rect x="77" y="314" width="65" height="82" rx="7" fill="#c36c58" stroke="#8f4439" stroke-width="3" />
+                    <rect x="86" y="314" width="10" height="82" fill="#9d4b40" />
+                    <rect x="106" y="339" width="24" height="10" rx="2" fill="#f5ebd8" opacity=".9" />
+                    <path d="M141 327 l25 -8" stroke="#47433d" stroke-width="4" stroke-linecap="round" />
+                  </g>
+                  <circle cx="116" cy="357" r="15" fill="url(#museSkin)" />
+                  <path d="M109 349 l18 -4 M108 356 l25 -5" stroke="#d99477" stroke-width="2" stroke-linecap="round" />
+                </g>
+              </svg>
+            </button>
+
+            <div class="muse-card-foot" aria-hidden="true">
+              <span>点击她，会向你挥手</span>
+              <span class="muse-sign">明朗 · 自由 · 好奇</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section" id="about" aria-labelledby="aboutTitle">
+        <div class="about-top">
+          <p class="eyebrow">关于作者</p>
+          <p class="about-side-note">江苏 · 南京<br />二〇二六年十二月</p>
+        </div>
+
+        <div class="about-main reveal">
+          <h2 id="aboutTitle">从传统出发，<br /><em>抵达今天。</em></h2>
+          <div class="about-statement">
+            <p>
+              我是侯欣然，来自三江学院。我关注传统文化、社会议题与数字媒介之间的当代表达，
+              以装置、视觉设计、水墨、文创和动画为方法，让非遗不只被保存，也被重新使用、
+              重新讲述、重新感受。
+            </p>
+            <p>
+              作品集收录 2025 至 2026 年间的十组创作。它们从不同的入口讨论同一件事：
+              我们如何与自然、历史以及彼此相处。
+            </p>
+          </div>
+        </div>
+
+        <div class="about-facts reveal">
+          <div>
+            <span>十</span>
+            <p>组核心作品</p>
+          </div>
+          <div>
+            <span>四</span>
+            <p>项赛事荣誉</p>
+          </div>
+          <div>
+            <span>五</span>
+            <p>种创作媒介</p>
+          </div>
+          <p class="about-directions">
+            非遗当代表达<br />
+            社会议题设计<br />
+            东方视觉叙事
+          </p>
+        </div>
+
+        <div class="about-marquee" aria-hidden="true">
+          <div>
+            <span>以传统为根</span><i>✦</i><span>以视觉为诗</span><i>✦</i><span>以当代为岸</span><i>✦</i>
+            <span>以传统为根</span><i>✦</i><span>以视觉为诗</span><i>✦</i><span>以当代为岸</span><i>✦</i>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <span>侯欣然</span>
+        <p>视觉叙事作品集</p>
+      </div>
+      <p class="footer-poem">让每一件作品，先成为一句诗。</p>
+      <div class="footer-meta">
+        <span>© 2026 侯欣然</span>
+        <a href="index.html" class="back-to-top">回到人物封面</a>
+        <button type="button" data-scroll="experience" class="back-to-top">回到诗行 ↑</button>
+      </div>
+    </footer>
+
+    <div class="work-viewer" id="workViewer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
+      <div class="viewer-shell">
+        <header class="viewer-header">
+          <div class="viewer-counter">
+            <span id="viewerCounter">01</span>
+            <i></i>
+            <span>10</span>
+          </div>
+          <p class="viewer-header-title">作品档案</p>
+          <button class="viewer-close" id="viewerClose" type="button">
+            <span>关闭</span>
+            <i></i>
+            <i></i>
+          </button>
+        </header>
+
+        <div class="viewer-scroll" id="viewerScroll" tabindex="-1">
+          <article class="viewer-article">
+            <aside class="viewer-info">
+              <div class="viewer-kicker" id="viewerKicker"></div>
+              <h2 id="viewerTitle"></h2>
+              <p class="viewer-subtitle" id="viewerSubtitle"></p>
+
+              <blockquote class="viewer-poem" id="viewerPoem"></blockquote>
+
+              <p class="viewer-description" id="viewerDescription"></p>
+
+              <dl class="viewer-facts" id="viewerFacts"></dl>
+              <a
+                class="viewer-external-link"
+                id="viewerExternalLink"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                hidden
+              >
+                <span id="viewerExternalLabel">打开在线作品</span>
+                <i aria-hidden="true">↗</i>
+              </a>
+
+              <div class="viewer-info-line" aria-hidden="true">
+                <span>诗句即入口</span>
+                <i></i>
+                <span>作品即回声</span>
+              </div>
+            </aside>
+
+            <div class="viewer-gallery">
+              <div class="viewer-media" id="viewerMedia"></div>
+              <div class="viewer-thumbs" id="viewerThumbs" aria-label="作品画面选择"></div>
+              <p class="viewer-caption" id="viewerCaption"></p>
+            </div>
+          </article>
+
+          <button class="next-work" id="nextWorkViewer" type="button">
+            <span class="next-work-label">下一件作品</span>
+            <span class="next-work-title" id="nextWorkTitle"></span>
+            <span class="next-work-arrow">→</span>
+          </button>
+        </div>
+
+        <nav class="viewer-nav" aria-label="切换作品">
+          <button type="button" id="viewerPrev">← 上一件</button>
+          <span id="viewerProgressDots" aria-hidden="true"></span>
+          <button type="button" id="viewerNext">下一件 →</button>
+        </nav>
+      </div>
+    </div>
+
+    <div class="honor-viewer" id="honorViewer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="honorViewerTitle">
+      <button class="honor-viewer-backdrop" id="honorBackdrop" type="button" aria-label="关闭证书"></button>
+      <div class="honor-viewer-card">
+        <button class="viewer-close honor-close" id="honorClose" type="button">
+          <span>关闭</span>
+          <i></i>
+          <i></i>
+        </button>
+        <div class="honor-viewer-copy">
+          <span id="honorViewerKicker"></span>
+          <h2 id="honorViewerTitle"></h2>
+          <p id="honorViewerText"></p>
+        </div>
+        <img id="honorViewerImage" src="" alt="" />
+      </div>
+    </div>
+
+    <noscript>
+      <div class="noscript-note">请启用浏览器脚本以浏览完整作品集。</div>
+    </noscript>
+    <script src="app.js"></script>
+  </body>
+</html>

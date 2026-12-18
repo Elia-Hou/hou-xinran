@@ -312,6 +312,121 @@ const works = [
       },
     ],
   },
+  {
+    id: "mingyue",
+    number: "09",
+    title: "明阅 · 明史小馆",
+    kicker: "数字产品 · 交互叙事",
+    categoryShort: "交互应用",
+    year: "2026",
+    subtitle: "让明代历史，成为一场可以漫游、探索与闯关的阅读",
+    poem: "一卷明史轻轻展开，千年人物便从指间依次醒来。",
+    poemParts: ["一卷明史轻轻展开，", "千年人物", "便从指间依次醒来。"],
+    cover: "assets/images/mingyue-home.webp",
+    accent: "#6d7f72",
+    description:
+      "《明阅 · 明史小馆》将明代历史重新组织为一座可漫游的掌上小馆：从大明十六帝图鉴、时序大事记到风物文化、名臣故事与史评拓展，以温润的国风插画和卡片化叙事降低历史阅读门槛；“开局一个碗”等互动闯关又让知识从被动浏览转为主动选择。作品探索传统文化在移动端的产品化、游戏化与日常传播。",
+    facts: [
+      ["作品类型", "移动端历史交互应用"],
+      ["演示时长", "3 分 47 秒"],
+      ["内容结构", "帝鉴 · 大事记 · 风物 · 史评 · 闯关"],
+      ["作品年份", "2026"],
+    ],
+    media: [
+      {
+        type: "video",
+        src: "assets/videos/mingyue.mp4",
+        poster: "assets/images/mingyue-home.webp",
+        label: "演示",
+        caption: "《明阅 · 明史小馆》产品演示 · 3 分 47 秒",
+      },
+      {
+        type: "image",
+        src: "assets/images/mingyue-home.webp",
+        label: "小馆首页",
+        caption: "明阅 · 明史小馆：掌上历史入口",
+      },
+      {
+        type: "image",
+        src: "assets/images/mingyue-emperor.webp",
+        label: "十六帝图鉴",
+        caption: "大明十六帝图鉴：人物卡片与时代叙事",
+      },
+      {
+        type: "image",
+        src: "assets/images/mingyue-culture.webp",
+        label: "风物文化",
+        caption: "明代风物文化：书画、器物与生活美学",
+      },
+      {
+        type: "image",
+        src: "assets/images/mingyue-history.webp",
+        label: "明史杂谈",
+        caption: "明史杂谈拓展：把历史带进问题与讨论",
+      },
+      {
+        type: "image",
+        src: "assets/images/mingyue-game.webp",
+        label: "历史闯关",
+        caption: "开局一个碗：用选择进入历史现场",
+      },
+    ],
+  },
+  {
+    id: "kaoyan",
+    number: "10",
+    title: "上大新传 · 备考工作台",
+    kicker: "数字产品 · 学习系统设计",
+    categoryShort: "学习产品",
+    year: "2026",
+    subtitle: "把每日积累、资料整理与学习反馈，收进一座安静的备考工作台",
+    poem: "把漫长备考的晨昏，收进一方有序而从容的书桌。",
+    poemParts: ["把漫长备考的晨昏，", "收进一方", "有序而从容的书桌。"],
+    cover: "assets/images/kaoyan-overview.webp",
+    accent: "#6f876a",
+    description:
+      "面向上海大学新闻传播考研的数字化备考工作台，把每日时事热点、英语外刊精读、名词解释、专属资料库、量化学习打卡与个人笔记归档整合在同一界面。柔和的绿白配色、清晰的层级与轻量表单让高频信息保持可读；打卡统计、学习目标与云端备份则把“每天学一点”转化为可见、可持续的节奏。",
+    externalUrl: "https://workbuddy.link/p/sDaWnuXGbcHJfWdfO2Ex2h",
+    externalLabel: "打开在线备考工作台",
+    facts: [
+      ["作品类型", "备考工作台 · 网页交互产品"],
+      ["核心模块", "热点 · 外刊 · 名词 · 打卡 · 笔记"],
+      ["体验方式", "在线交互 · 云端同步"],
+      ["作品年份", "2026"],
+    ],
+    media: [
+      {
+        type: "image",
+        src: "assets/images/kaoyan-overview.webp",
+        label: "备考总览",
+        caption: "备考总览：日历、学习目标、数据卡片与每日内容",
+      },
+      {
+        type: "image",
+        src: "assets/images/kaoyan-news.webp",
+        label: "时事热点",
+        caption: "每日新传时事热点：分类阅读与考点关联",
+      },
+      {
+        type: "image",
+        src: "assets/images/kaoyan-english.webp",
+        label: "英语外刊",
+        caption: "每日英语外刊：原文精读与考研生词标注",
+      },
+      {
+        type: "image",
+        src: "assets/images/kaoyan-terms.webp",
+        label: "名词解释",
+        caption: "每日新传名词解释：定义、特点、意义与答题应用",
+      },
+      {
+        type: "image",
+        src: "assets/images/kaoyan-checkin.webp",
+        label: "学习打卡",
+        caption: "量化学习打卡：任务清单、时长统计与连续反馈",
+      },
+    ],
+  },
 ];
 
 const honors = [
@@ -522,7 +637,7 @@ function updateHeaderAndNavigation() {
 }
 
 function setupSectionNavigation() {
-  const sections = ["experience", "works", "honors", "about"].map((id) =>
+  const sections = ["experience", "works", "honors", "muse", "about"].map((id) =>
     document.getElementById(id)
   );
   if (!("IntersectionObserver" in window)) return;
@@ -541,6 +656,103 @@ function setupSectionNavigation() {
   sections.forEach((section) => section && sectionObserver.observe(section));
 }
 
+/* 二十岁小人物生成器 */
+function setupMuse() {
+  const avatar = $("#museAvatar");
+  const avatarButton = $("#museAvatarButton");
+  const message = $("#museMessage");
+  if (!avatar || !avatarButton || !message) return;
+
+  const labels = {
+    hair: {
+      loose: "松散中长发",
+      halfup: "半扎中长发",
+      waves: "微卷中长发",
+    },
+    outfit: {
+      cardigan: "朱砂开衫",
+      hoodie: "松石卫衣",
+      shirt: "晴空衬衫",
+    },
+    accessory: {
+      camera: "带着一台拍立得",
+      headphones: "戴着耳机去吹风",
+      journal: "抱着手账记录灵感",
+    },
+  };
+  const state = {
+    hair: avatar.dataset.hair,
+    outfit: avatar.dataset.outfit,
+    accessory: avatar.dataset.accessory,
+  };
+  const waveMessages = [
+    "她向你挥了挥手：“今天也要尽兴呀！”",
+    "她笑着说：“有新故事，记得第一个讲给我听。”",
+    "她比了一个出发的手势：“走吧，去看看更大的世界。”",
+  ];
+  let waveIndex = 0;
+
+  function updateMessage(customText) {
+    message.textContent =
+      customText ||
+      `今天的她：${labels.hair[state.hair]}、${labels.outfit[state.outfit]}，${labels.accessory[state.accessory]}。`;
+  }
+
+  function setOption(layer, value) {
+    if (!(value in labels[layer])) return;
+    state[layer] = value;
+    avatar.dataset[layer] = value;
+    $$(`[data-layer="${layer}"]`, avatar).forEach((shape) => {
+      shape.classList.toggle("is-active", shape.dataset.value === value);
+    });
+    $$(`[data-${layer}]`, $(".muse-controls")).forEach((button) => {
+      const selected = button.dataset[layer] === value;
+      button.classList.toggle("is-selected", selected);
+      button.setAttribute("aria-pressed", String(selected));
+    });
+    avatar.setAttribute(
+      "aria-label",
+      `一位二十岁、${labels.hair[state.hair]}、${labels.outfit[state.outfit]}，${labels.accessory[state.accessory]}的开朗女孩`
+    );
+    updateMessage();
+  }
+
+  ["hair", "outfit", "accessory"].forEach((layer) => {
+    $$(`[data-${layer}]`, $(".muse-controls")).forEach((button) => {
+      button.addEventListener("click", () => {
+        setOption(layer, button.dataset[layer]);
+        avatar.classList.remove("is-waving");
+      });
+    });
+  });
+
+  $("#museRandom").addEventListener("click", () => {
+    const pick = (layer, fallback) => {
+      const values = Object.keys(labels[layer]);
+      const candidates = values.filter((value) => value !== fallback);
+      return candidates[Math.floor(Math.random() * candidates.length)];
+    };
+    setOption("hair", pick("hair", state.hair));
+    setOption("outfit", pick("outfit", state.outfit));
+    setOption("accessory", pick("accessory", state.accessory));
+    avatar.classList.remove("is-waving");
+    void avatar.offsetWidth;
+    avatar.classList.add("is-waving");
+    updateMessage(`新造型生成完毕：${labels.hair[state.hair]}、${labels.outfit[state.outfit]}，${labels.accessory[state.accessory]}。`);
+  });
+
+  avatarButton.addEventListener("click", () => {
+    avatar.classList.remove("is-waving");
+    void avatar.offsetWidth;
+    avatar.classList.add("is-waving");
+    updateMessage(waveMessages[waveIndex % waveMessages.length]);
+    waveIndex += 1;
+  });
+  avatar.addEventListener("animationend", (event) => {
+    if (event.animationName === "muse-hop") avatar.classList.remove("is-waving");
+  });
+}
+
 /* 作品详情 */
 const workViewer = $("#workViewer");
 const viewerScroll = $("#viewerScroll");
@@ -552,6 +764,8 @@ const viewerSubtitle = $("#viewerSubtitle");
 const viewerPoem = $("#viewerPoem");
 const viewerDescription = $("#viewerDescription");
 const viewerFacts = $("#viewerFacts");
+const viewerExternalLink = $("#viewerExternalLink");
+const viewerExternalLabel = $("#viewerExternalLabel");
 const viewerMedia = $("#viewerMedia");
 const viewerThumbs = $("#viewerThumbs");
 const viewerCaption = $("#viewerCaption");
@@ -579,17 +793,30 @@ function renderViewerMedia(work) {
   viewerMedia.replaceChildren();
 
   if (media.type === "video") {
-    const video = document.createElement("video");
-    video.controls = true;
-    video.preload = "none";
-    video.playsInline = true;
-    video.poster = media.poster;
-    video.setAttribute("aria-label", `${work.title}视频`);
-    const source = document.createElement("source");
-    source.src = media.src;
-    source.type = "video/mp4";
-    video.append(source);
-    viewerMedia.append(video);
+    const posterButton = makeElement("button", "viewer-video-poster");
+    posterButton.type = "button";
+    posterButton.setAttribute("aria-label", `播放${work.title}影片`);
+    const poster = document.createElement("img");
+    poster.src = media.poster;
+    poster.alt = `${work.title}影片封面`;
+    const playLabel = makeElement("span", "viewer-play-label");
+    playLabel.innerHTML = `<i aria-hidden="true">▶</i><span>播放影片</span>`;
+    posterButton.append(poster, playLabel);
+    posterButton.addEventListener("click", () => {
+      const video = document.createElement("video");
+      video.controls = true;
+      video.autoplay = true;
+      video.preload = "auto";
+      video.playsInline = true;
+      video.poster = media.poster;
+      video.setAttribute("aria-label", `${work.title}视频`);
+      const source = document.createElement("source");
+      source.src = media.src;
+      source.type = "video/mp4";
+      video.append(source);
+      viewerMedia.replaceChildren(video);
+    });
+    viewerMedia.append(posterButton);
   } else {
     const image = document.createElement("img");
     image.src = media.src;
@@ -644,6 +871,14 @@ function renderWorkViewer(work) {
     row.append(makeElement("dt", "", label), makeElement("dd", "", value));
     viewerFacts.append(row);
   });
+  if (work.externalUrl) {
+    viewerExternalLink.href = work.externalUrl;
+    viewerExternalLabel.textContent = work.externalLabel || "打开在线作品";
+    viewerExternalLink.hidden = false;
+  } else {
+    viewerExternalLink.hidden = true;
+    viewerExternalLink.removeAttribute("href");
+  }
   renderViewerThumbs(work);
   renderViewerMedia(work);
 
@@ -918,6 +1153,7 @@ function initialize() {
   renderWorksGrid();
   setupRevealObserver();
   setupSectionNavigation();
+  setupMuse();
   setupWorkViewer();
   setupHonorViewer();
   setupGlobalInteractions();

@@ -2757,3 +2757,675 @@ video {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* 统一作品画幅，让不同比例的海报、截图与视频都完整适应画框 */
+.visual-frame {
+  display: grid;
+  padding: 10px;
+  place-items: center;
+  aspect-ratio: 0.82;
+  background: #f4efe6;
+}
+
+.visual-image {
+  object-fit: contain;
+  background: #f8f5ee;
+}
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(28px, 4.2vw, 72px);
+  row-gap: clamp(74px, 7vw, 112px);
+  align-items: start;
+}
+
+.works-grid .work-card:nth-child(n) {
+  width: 100%;
+  margin-top: 0;
+  grid-column: auto;
+}
+
+.works-grid .work-card:nth-child(even) {
+  margin-top: 58px;
+}
+
+.works-grid .work-card .card-visual,
+.works-grid .work-card:nth-child(n) .card-visual {
+  display: grid;
+  padding: clamp(12px, 1.5vw, 22px);
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.42), transparent 48%),
+    #e5ded2;
+}
+
+.works-grid .work-card .card-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #f8f5ee;
+  filter: saturate(0.92) contrast(0.98);
+  transform: none;
+}
+
+.works-grid .work-card:hover .card-visual img {
+  filter: saturate(1) contrast(1);
+  transform: scale(1.018);
+}
+
+.works-grid .work-card .card-visual::after {
+  opacity: 0.08;
+}
+
+.works-grid .work-card:hover .card-visual::after {
+  opacity: 0.32;
+}
+
+.viewer-media {
+  display: grid;
+  padding: clamp(12px, 1.7vw, 24px);
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  min-height: 0;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.34), transparent 45%),
+    #e8e1d5;
+}
+
+.viewer-media img,
+.viewer-media video {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+  background: #f8f5ee;
+}
+
+.viewer-media video {
+  background: #111;
+}
+
+.viewer-video-poster {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  place-items: center;
+  overflow: hidden;
+  background: #161412;
+}
+
+.viewer-video-poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #161412;
+  transition:
+    filter 0.5s,
+    transform 0.8s var(--ease);
+}
+
+.viewer-video-poster:hover img {
+  filter: brightness(0.86);
+  transform: scale(1.018);
+}
+
+.viewer-play-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  padding: 10px 16px 10px 11px;
+  align-items: center;
+  gap: 10px;
+  color: var(--paper-light);
+  border: 1px solid rgba(248, 245, 238, 0.62);
+  border-radius: 999px;
+  background: rgba(25, 22, 19, 0.56);
+  font-family: var(--serif);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  transform: translate(-50%, -50%);
+  transition:
+    background 0.3s,
+    transform 0.45s var(--ease);
+}
+
+.viewer-play-label i {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--paper-light);
+  font-size: 9px;
+  font-style: normal;
+}
+
+.viewer-video-poster:hover .viewer-play-label {
+  background: var(--red);
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.viewer-thumb {
+  display: grid;
+  padding: 3px;
+  place-items: center;
+  aspect-ratio: 1;
+  background: #f5f0e7;
+}
+
+.viewer-thumb img {
+  object-fit: contain;
+  background: #f8f5ee;
+}
+
+.viewer-external-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 420px;
+  margin-top: 30px;
+  padding: 15px 19px;
+  color: var(--paper-light);
+  background: var(--red);
+  font-family: var(--serif);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition:
+    background 0.3s,
+    transform 0.45s var(--ease);
+}
+
+.viewer-external-link[hidden] {
+  display: none;
+}
+
+.viewer-external-link i {
+  font-family: var(--sans);
+  font-size: 18px;
+  font-style: normal;
+  transition: transform 0.45s var(--ease);
+}
+
+.viewer-external-link:hover {
+  background: #702a25;
+  transform: translateY(-3px);
+}
+
+.viewer-external-link:hover i {
+  transform: rotate(45deg);
+}
+
+/* 荣誉证书统一画幅 */
+.honors-layout {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(34px, 6vw, 104px);
+  row-gap: clamp(74px, 8vw, 120px);
+}
+
+.honors-layout .honor-card:nth-child(n) {
+  margin-top: 0;
+  grid-column: auto;
+}
+
+.honors-layout .honor-card:nth-child(even) {
+  margin-top: 56px;
+}
+
+.honor-card figure {
+  display: grid;
+  padding: clamp(18px, 2.2vw, 34px);
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: #f6f2e9;
+}
+
+.honor-card figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 二十岁小人物互动区 */
+.muse-section {
+  position: relative;
+  display: grid;
+  padding: 148px 6.4vw 158px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 23%, rgba(173, 83, 68, 0.07), transparent 25%),
+    radial-gradient(circle at 93% 85%, rgba(100, 124, 104, 0.09), transparent 27%),
+    #f4efe6;
+  grid-template-columns: minmax(0, 0.92fr) minmax(420px, 1.08fr);
+  gap: clamp(48px, 7vw, 116px);
+  align-items: center;
+}
+
+.muse-wash {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 49% 51% 36% 64% / 44% 38% 62% 56%;
+  opacity: 0.11;
+  filter: blur(3px);
+}
+
+.muse-wash-one {
+  top: -220px;
+  right: 10%;
+  width: 460px;
+  height: 460px;
+  background: #728772;
+  transform: rotate(18deg);
+}
+
+.muse-wash-two {
+  bottom: -180px;
+  left: -120px;
+  width: 390px;
+  height: 390px;
+  background: #a95547;
+  transform: rotate(-15deg);
+}
+
+.muse-copy,
+.muse-stage {
+  position: relative;
+  z-index: 2;
+}
+
+.muse-copy h2 {
+  margin: 20px 0 28px;
+  font-family: var(--serif);
+  font-size: clamp(48px, 5.7vw, 94px);
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -0.045em;
+}
+
+.muse-copy h2 em {
+  color: var(--red);
+  font-family: var(--kai);
+  font-style: normal;
+  letter-spacing: 0.01em;
+}
+
+.muse-lead {
+  max-width: 610px;
+  margin: 0;
+  color: var(--ink-soft);
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 2.05;
+}
+
+.muse-controls {
+  display: grid;
+  max-width: 690px;
+  margin-top: 42px;
+  border-top: 1px solid var(--line);
+}
+
+.muse-control-row {
+  display: grid;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+  grid-template-columns: 72px 1fr;
+  align-items: center;
+  gap: 18px;
+}
+
+.muse-control-label {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+}
+
+.muse-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.muse-options button {
+  padding: 8px 14px;
+  border: 1px solid rgba(29, 27, 24, 0.16);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  background: rgba(248, 245, 238, 0.45);
+  font-family: var(--serif);
+  font-size: 13px;
+  transition:
+    color 0.3s,
+    background 0.3s,
+    border-color 0.3s,
+    transform 0.35s var(--ease);
+}
+
+.muse-options button:hover {
+  border-color: var(--red);
+  transform: translateY(-2px);
+}
+
+.muse-options button.is-selected {
+  color: #fffaf1;
+  border-color: var(--red);
+  background: var(--red);
+}
+
+.muse-actions {
+  display: flex;
+  max-width: 690px;
+  margin-top: 30px;
+  align-items: center;
+  gap: 24px;
+}
+
+.muse-random {
+  display: inline-flex;
+  padding: 14px 19px;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 22px;
+  color: var(--paper-light);
+  background: var(--ink);
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  transition:
+    background 0.3s,
+    transform 0.45s var(--ease);
+}
+
+.muse-random i {
+  color: #d6a45f;
+  font-size: 16px;
+  font-style: normal;
+  transition: transform 0.6s var(--ease);
+}
+
+.muse-random:hover {
+  background: var(--red);
+  transform: translateY(-3px);
+}
+
+.muse-random:hover i {
+  transform: rotate(180deg) scale(1.15);
+}
+
+.muse-message {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--kai);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.muse-stage {
+  display: flex;
+  justify-content: center;
+}
+
+.muse-card {
+  width: min(100%, 570px);
+  padding: 18px 20px 20px;
+  border: 1px solid rgba(29, 27, 24, 0.12);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.58), transparent 45%),
+    #ebe4d8;
+  box-shadow: 0 30px 80px rgba(64, 51, 38, 0.14);
+  transform: rotate(0.7deg);
+}
+
+.muse-card-head,
+.muse-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 5px 4px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+.muse-card-head {
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--line);
+}
+
+.muse-card-foot {
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+
+.muse-sign {
+  color: var(--red);
+  font-family: var(--kai);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.muse-avatar-button {
+  display: block;
+  width: 100%;
+  margin: 10px 0 4px;
+  border-radius: 34px;
+  overflow: hidden;
+}
+
+.muse-avatar {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  transition: transform 0.65s var(--ease);
+}
+
+.muse-avatar-button:hover .muse-avatar {
+  transform: translateY(-6px) rotate(-1.3deg);
+}
+
+.muse-avatar [data-layer] {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.32s var(--ease),
+    visibility 0.32s;
+}
+
+.muse-avatar [data-layer].is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.muse-avatar .wave-arm {
+  transform-box: view-box;
+  transform-origin: 270px 252px;
+}
+
+.muse-avatar.is-waving .wave-arm {
+  animation: muse-wave 0.62s var(--ease) 2;
+}
+
+.muse-avatar.is-waving {
+  animation: muse-hop 0.7s var(--ease);
+}
+
+.muse-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: muse-twinkle 2.8s ease-in-out infinite;
+}
+
+.muse-spark-two {
+  animation-delay: -1.15s;
+}
+
+.muse-dot-one,
+.muse-dot-two {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: muse-float 3.4s ease-in-out infinite;
+}
+
+.muse-dot-two {
+  animation-delay: -1.6s;
+}
+
+@keyframes muse-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-13deg);
+  }
+  65% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes muse-hop {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  42% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+
+@keyframes muse-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.82) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12) rotate(18deg);
+  }
+}
+
+@keyframes muse-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (max-width: 1020px) {
+  .muse-section {
+    grid-template-columns: 1fr;
+  }
+
+  .muse-copy {
+    max-width: 760px;
+  }
+
+  .muse-card {
+    width: min(100%, 540px);
+  }
+}
+
+@media (max-width: 760px) {
+  .works-grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .works-grid .work-card:nth-child(n) {
+    width: 100%;
+    margin: 0 0 72px;
+  }
+
+  .works-grid .work-card:nth-child(n) .card-visual {
+    aspect-ratio: 4 / 3;
+  }
+
+  .visual-frame {
+    padding: 8px;
+  }
+
+  .viewer-media {
+    aspect-ratio: 4 / 3;
+    padding: 10px;
+  }
+
+  .honors-layout {
+    display: block;
+  }
+
+  .honors-layout .honor-card:nth-child(n) {
+    margin: 0 0 72px;
+  }
+
+  .honor-card figure {
+    aspect-ratio: 4 / 3;
+  }
+
+  .viewer-external-link {
+    max-width: 100%;
+  }
+
+  .muse-section {
+    display: flex;
+    padding: 92px 20px 108px;
+    flex-direction: column;
+    gap: 54px;
+  }
+
+  .muse-copy h2 {
+    font-size: clamp(42px, 13vw, 58px);
+    line-height: 1.2;
+  }
+
+  .muse-lead {
+    font-size: 15px;
+  }
+
+  .muse-controls {
+    margin-top: 32px;
+  }
+
+  .muse-control-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .muse-options {
+    gap: 7px;
+  }
+
+  .muse-options button {
+    padding: 7px 11px;
+    font-size: 12px;
+  }
+
+  .muse-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 17px;
+  }
+
+  .muse-card {
+    padding: 14px 14px 16px;
+    transform: none;
+  }
+}
