@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="侯欣然视觉叙事作品集：让每一件作品，先成为一句诗。收录装置、视觉设计、水墨、非遗文创与动画影像作品。"
+    />
+    <meta name="theme-color" content="#f1ede4" />
+    <title>侯欣然｜视觉叙事作品集</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader-mark">
+        <span>侯</span>
+        <i></i>
+      </div>
+      <p>让诗先行，让作品紧随其后</p>
+    </div>
+
+    <div class="paper-texture" aria-hidden="true"></div>
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+      <span>进入</span>
+    </div>
+
+    <header class="site-header" id="siteHeader">
+      <button class="brand" type="button" data-scroll="experience" aria-label="回到诗行入口">
+        <span class="brand-name">侯欣然</span>
+        <span class="brand-sub">视觉叙事作品集</span>
+      </button>
+
+      <nav class="desktop-nav" aria-label="主导航">
+        <button type="button" data-scroll="experience" class="nav-link is-active">诗行</button>
+        <button type="button" data-scroll="works" class="nav-link">作品</button>
+        <button type="button" data-scroll="honors" class="nav-link">荣誉</button>
+        <button type="button" data-scroll="about" class="nav-link">关于</button>
+      </nav>
+
+      <div class="header-aside" aria-hidden="true">
+        <span>二〇二五</span>
+        <i></i>
+        <span>二〇二六</span>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu">
+        <span>目录</span>
+        <i></i>
+        <i></i>
+      </button>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <div class="mobile-menu-inner">
+        <p class="eyebrow">展览目录</p>
+        <button type="button" data-scroll="experience"><span>壹</span>诗行入口</button>
+        <button type="button" data-scroll="works"><span>贰</span>全部作品</button>
+        <button type="button" data-scroll="honors"><span>叁</span>所获荣誉</button>
+        <button type="button" data-scroll="about"><span>肆</span>关于作者</button>
+        <p class="mobile-menu-note">八件作品，八种回声。<br />先读一句诗，再走进作品。</p>
+      </div>
+    </div>
+
+    <main id="pageContent">
+      <section class="experience" id="experience" aria-labelledby="experienceTitle">
+        <h1 class="sr-only" id="experienceTitle">侯欣然视觉叙事作品集</h1>
+
+        <div class="experience-wash wash-one" aria-hidden="true"></div>
+        <div class="experience-wash wash-two" aria-hidden="true"></div>
+        <div class="experience-rings" aria-hidden="true">
+          <i></i>
+          <i></i>
+          <i></i>
+        </div>
+
+        <div class="experience-rail" aria-hidden="true">
+          <span>传统</span>
+          <i></i>
+          <span>当代</span>
+          <i></i>
+          <span>新生</span>
+        </div>
+
+        <div class="experience-stage">
+          <div class="experience-copy">
+            <p class="eyebrow experience-kicker">
+              <span>诗行入口</span>
+              <i></i>
+              <span>点击诗句，进入作品</span>
+            </p>
+
+            <div class="poem-stage" id="poemStage">
+              <span class="poem-quote" aria-hidden="true">“</span>
+              <button class="poem-trigger" id="poemTrigger" type="button" aria-describedby="poemHint">
+                <span id="currentPoem"></span>
+                <i class="poem-line" aria-hidden="true"></i>
+              </button>
+              <span class="poem-quote poem-quote-end" aria-hidden="true">”</span>
+            </div>
+
+            <div class="experience-meta" id="poemMeta">
+              <span class="experience-index" id="currentIndex">01</span>
+              <div>
+                <p class="experience-title" id="currentTitle"></p>
+                <p class="experience-category" id="currentCategory"></p>
+              </div>
+            </div>
+
+            <p class="poem-hint" id="poemHint">
+              <span class="hint-mark">↗</span>
+              这句诗通向《<span id="currentTitleInline"></span>》
+            </p>
+          </div>
+
+          <div class="experience-visual" aria-hidden="true">
+            <span class="visual-number" id="visualNumber">01</span>
+            <div class="visual-frame" id="visualFrame">
+              <img class="visual-image is-current" id="visualImageA" alt="" />
+              <img class="visual-image" id="visualImageB" alt="" />
+              <span class="visual-seal">欣然<br />作品</span>
+            </div>
+            <div class="visual-caption">
+              <span id="visualCategory">生态装置</span>
+              <i></i>
+              <span id="visualYear">2025</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="experience-footer">
+          <div class="xp-controls">
+            <button type="button" class="xp-arrow xp-prev" id="prevWork" aria-label="上一行诗">
+              <span>←</span>
+              <span class="xp-arrow-label">上一行</span>
+            </button>
+            <div class="xp-dots" id="xpDots" aria-label="选择作品"></div>
+            <button type="button" class="xp-arrow xp-next" id="nextWork" aria-label="下一行诗">
+              <span class="xp-arrow-label">下一行</span>
+              <span>→</span>
+            </button>
+          </div>
+
+          <div class="xp-counter" aria-live="polite">
+            <span id="counterCurrent">01</span>
+            <i></i>
+            <span>08</span>
+          </div>
+
+          <button class="scroll-cue" type="button" data-scroll="works">
+            <span>向下，展开全部诗行</span>
+            <i></i>
+          </button>
+        </div>
+      </section>
+
+      <section class="works-section" id="works" aria-labelledby="worksTitle">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">全部作品 · 八种回声</p>
+            <h2 id="worksTitle">诗是一扇门，<br /><em>作品在门后。</em></h2>
+          </div>
+          <div class="section-intro">
+            <p>
+              从生态警示、节气文化到非遗新生，作品穿行于平面、装置、水墨与影像之间。
+              每一行诗都保留着作品最初的那一下心跳。
+            </p>
+            <div class="heading-rule" aria-hidden="true"></div>
+            <p class="small-note">点击任意诗行或画面，展开完整作品</p>
+          </div>
+        </div>
+
+        <div class="works-grid" id="worksGrid"></div>
+      </section>
+
+      <section class="honors-section" id="honors" aria-labelledby="honorsTitle">
+        <div class="honors-heading reveal">
+          <p class="eyebrow">荣誉记录 · 被看见的回声</p>
+          <h2 id="honorsTitle">让传统，<em>抵达更远的地方。</em></h2>
+          <p>
+            从国家级非遗赛场，到省级创新与青年影像舞台，每一份荣誉都记录着一次认真抵达。
+          </p>
+        </div>
+
+        <div class="honors-layout">
+          <button
+            class="honor-card reveal"
+            type="button"
+            data-honor="0"
+            aria-label="查看国赛三等奖荣誉证书"
+          >
+            <span class="honor-number">01</span>
+            <figure>
+              <img src="assets/images/honor-third.webp" alt="传统非遗设计挑战赛国赛三等奖荣誉证书" />
+            </figure>
+            <div class="honor-meta">
+              <div>
+                <span>国赛 · 三等奖</span>
+                <h3>传统非遗设计挑战赛</h3>
+              </div>
+              <span class="round-arrow">↗</span>
+            </div>
+          </button>
+
+          <button
+            class="honor-card honor-card-offset reveal"
+            type="button"
+            data-honor="1"
+            aria-label="查看国赛优秀奖荣誉证书"
+          >
+            <span class="honor-number">02</span>
+            <figure>
+              <img src="assets/images/honor-excellent.webp" alt="传统非遗设计挑战赛国赛优秀奖荣誉证书" />
+            </figure>
+            <div class="honor-meta">
+              <div>
+                <span>国赛 · 优秀奖</span>
+                <h3>云鹤织梦队 · 团队荣誉</h3>
+              </div>
+              <span class="round-arrow">↗</span>
+            </div>
+          </button>
+
+          <button
+            class="honor-card honor-card-portrait reveal"
+            type="button"
+            data-honor="2"
+            aria-label="查看全国大学生创新体验竞赛江苏赛区三等奖荣誉证书"
+          >
+            <span class="honor-number">03</span>
+            <figure>
+              <img src="assets/images/honor-innovation.webp" alt="全国大学生创新体验竞赛江苏赛区创新制作三等奖荣誉证书" loading="lazy" />
+            </figure>
+            <div class="honor-meta">
+              <div>
+                <span>江苏赛区 · 三等奖</span>
+                <h3>全国大学生创新体验竞赛</h3>
+              </div>
+              <span class="round-arrow">↗</span>
+            </div>
+          </button>
+
+          <button
+            class="honor-card honor-card-wide reveal"
+            type="button"
+            data-honor="3"
+            aria-label="查看青春筑国安青年创意短视频大赛二等奖荣誉证书"
+          >
+            <span class="honor-number">04</span>
+            <figure>
+              <img src="assets/images/honor-youth.webp" alt="青春筑国安青年创意短视频大赛混剪类二等奖荣誉证书" loading="lazy" />
+            </figure>
+            <div class="honor-meta">
+              <div>
+                <span>省级 · 混剪类二等奖</span>
+                <h3>《青春筑国安》青年创意短视频</h3>
+              </div>
+              <span class="round-arrow">↗</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <section class="about-section" id="about" aria-labelledby="aboutTitle">
+        <div class="about-top">
+          <p class="eyebrow">关于作者</p>
+          <p class="about-side-note">江苏 · 南京<br />二〇二六年十二月</p>
+        </div>
+
+        <div class="about-main reveal">
+          <h2 id="aboutTitle">从传统出发，<br /><em>抵达今天。</em></h2>
+          <div class="about-statement">
+            <p>
+              我是侯欣然，来自三江学院。我关注传统文化、社会议题与数字媒介之间的当代表达，
+              以装置、视觉设计、水墨、文创和动画为方法，让非遗不只被保存，也被重新使用、
+              重新讲述、重新感受。
+            </p>
+            <p>
+              作品集收录 2025 至 2026 年间的八组创作。它们从不同的入口讨论同一件事：
+              我们如何与自然、历史以及彼此相处。
+            </p>
+          </div>
+        </div>
+
+        <div class="about-facts reveal">
+          <div>
+            <span>八</span>
+            <p>组核心作品</p>
+          </div>
+          <div>
+            <span>四</span>
+            <p>项赛事荣誉</p>
+          </div>
+          <div>
+            <span>五</span>
+            <p>种创作媒介</p>
+          </div>
+          <p class="about-directions">
+            非遗当代表达<br />
+            社会议题设计<br />
+            东方视觉叙事
+          </p>
+        </div>
+
+        <div class="about-marquee" aria-hidden="true">
+          <div>
+            <span>以传统为根</span><i>✦</i><span>以视觉为诗</span><i>✦</i><span>以当代为岸</span><i>✦</i>
+            <span>以传统为根</span><i>✦</i><span>以视觉为诗</span><i>✦</i><span>以当代为岸</span><i>✦</i>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <span>侯欣然</span>
+        <p>视觉叙事作品集</p>
+      </div>
+      <p class="footer-poem">让每一件作品，先成为一句诗。</p>
+      <div class="footer-meta">
+        <span>© 2026 侯欣然</span>
+        <button type="button" data-scroll="experience" class="back-to-top">回到诗行 ↑</button>
+      </div>
+    </footer>
+
+    <div class="work-viewer" id="workViewer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
+      <div class="viewer-shell">
+        <header class="viewer-header">
+          <div class="viewer-counter">
+            <span id="viewerCounter">01</span>
+            <i></i>
+            <span>08</span>
+          </div>
+          <p class="viewer-header-title">作品档案</p>
+          <button class="viewer-close" id="viewerClose" type="button">
+            <span>关闭</span>
+            <i></i>
+            <i></i>
+          </button>
+        </header>
+
+        <div class="viewer-scroll" id="viewerScroll" tabindex="-1">
+          <article class="viewer-article">
+            <aside class="viewer-info">
+              <div class="viewer-kicker" id="viewerKicker"></div>
+              <h2 id="viewerTitle"></h2>
+              <p class="viewer-subtitle" id="viewerSubtitle"></p>
+
+              <blockquote class="viewer-poem" id="viewerPoem"></blockquote>
+
+              <p class="viewer-description" id="viewerDescription"></p>
+
+              <dl class="viewer-facts" id="viewerFacts"></dl>
+
+              <div class="viewer-info-line" aria-hidden="true">
+                <span>诗句即入口</span>
+                <i></i>
+                <span>作品即回声</span>
+              </div>
+            </aside>
+
+            <div class="viewer-gallery">
+              <div class="viewer-media" id="viewerMedia"></div>
+              <div class="viewer-thumbs" id="viewerThumbs" aria-label="作品画面选择"></div>
+              <p class="viewer-caption" id="viewerCaption"></p>
+            </div>
+          </article>
+
+          <button class="next-work" id="nextWorkViewer" type="button">
+            <span class="next-work-label">下一件作品</span>
+            <span class="next-work-title" id="nextWorkTitle"></span>
+            <span class="next-work-arrow">→</span>
+          </button>
+        </div>
+
+        <nav class="viewer-nav" aria-label="切换作品">
+          <button type="button" id="viewerPrev">← 上一件</button>
+          <span id="viewerProgressDots" aria-hidden="true"></span>
+          <button type="button" id="viewerNext">下一件 →</button>
+        </nav>
+      </div>
+    </div>
+
+    <div class="honor-viewer" id="honorViewer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="honorViewerTitle">
+      <button class="honor-viewer-backdrop" id="honorBackdrop" type="button" aria-label="关闭证书"></button>
+      <div class="honor-viewer-card">
+        <button class="viewer-close honor-close" id="honorClose" type="button">
+          <span>关闭</span>
+          <i></i>
+          <i></i>
+        </button>
+        <div class="honor-viewer-copy">
+          <span id="honorViewerKicker"></span>
+          <h2 id="honorViewerTitle"></h2>
+          <p id="honorViewerText"></p>
+        </div>
+        <img id="honorViewerImage" src="" alt="" />
+      </div>
+    </div>
+
+    <noscript>
+      <div class="noscript-note">请启用浏览器脚本以浏览完整作品集。</div>
+    </noscript>
+    <script src="app.js"></script>
+  </body>
+</html>
